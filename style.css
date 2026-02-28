@@ -1,0 +1,855 @@
+/* ============================================================
+   GadiBazaar — India's Used Car Marketplace
+   style.css
+   ============================================================ */
+
+/* ---------- CSS VARIABLES ---------- */
+:root {
+  --saffron:       #FF6B00;
+  --saffron-light: #FF8C35;
+  --saffron-dark:  #CC5500;
+  --green:         #138808;
+  --dark:          #0F1419;
+  --dark2:         #1A2230;
+  --card:          #1E2A3A;
+  --card2:         #253447;
+  --text:          #E8EDF5;
+  --muted:         #8A9BB5;
+  --white:         #FFFFFF;
+  --gold:          #FFD700;
+  --radius:        14px;
+}
+
+/* ---------- RESET ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15, 20, 25, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 107, 0, 0.2);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--saffron);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.logo span { color: var(--white); }
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--saffron); }
+
+.nav-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Shared button base */
+.btn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--saffron);
+  color: var(--saffron);
+}
+.btn-outline:hover {
+  background: var(--saffron);
+  color: white;
+}
+.btn-primary {
+  background: var(--saffron);
+  color: white;
+}
+.btn-primary:hover {
+  background: var(--saffron-dark);
+  transform: translateY(-1px);
+}
+.btn-lg {
+  padding: 13px 28px;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  padding: 80px 2rem 60px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(255, 107, 0, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 20%, rgba(19, 136, 8, 0.08) 0%, transparent 50%);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 107, 0, 0.15);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--saffron);
+  margin-bottom: 1.5rem;
+  animation: fadeDown 0.6s ease;
+}
+
+.hero h1 {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  animation: fadeDown 0.7s ease;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--saffron);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 500px;
+  margin: 0 auto 2rem;
+  animation: fadeDown 0.8s ease;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 3rem;
+  animation: fadeUp 1s ease;
+}
+
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--saffron);
+}
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ============================================================
+   SEARCH BAR
+   ============================================================ */
+.search-bar {
+  background: var(--card);
+  border: 1px solid rgba(255, 107, 0, 0.2);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  max-width: 900px;
+  margin: 0 auto 3rem;
+  flex-wrap: wrap;
+  animation: fadeUp 0.9s ease;
+}
+
+.search-field {
+  flex: 1;
+  min-width: 140px;
+}
+.search-field label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.search-field select,
+.search-field input {
+  width: 100%;
+  background: var(--dark2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-field select:focus,
+.search-field input:focus { border-color: var(--saffron); }
+.search-field select option { background: var(--dark2); }
+
+.btn-search {
+  background: var(--saffron);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 28px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-search:hover { background: var(--saffron-dark); }
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+section {
+  padding: 60px 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.section-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+.section-title span { color: var(--saffron); }
+
+.view-all {
+  color: var(--saffron);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   FILTER TABS
+   ============================================================ */
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 7px 18px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.tab.active,
+.tab:hover {
+  background: var(--saffron);
+  color: white;
+  border-color: var(--saffron);
+}
+
+/* ============================================================
+   CAR GRID & CARDS
+   ============================================================ */
+.car-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+.car-card {
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: pointer;
+  position: relative;
+}
+.car-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 107, 0, 0.4);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.car-img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  background: var(--card2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.car-img svg { width: 100%; height: 100%; }
+
+.badge-featured {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--saffron);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.badge-new {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--green);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.wishlist-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 1rem;
+}
+.wishlist-btn:hover,
+.wishlist-btn.active { background: rgba(255, 107, 0, 0.8); }
+
+.car-body { padding: 14px 16px; }
+
+.car-name {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+.car-meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+}
+.car-specs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.spec {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.spec-icon { font-size: 0.9rem; }
+
+.car-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.car-price {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--saffron);
+}
+.car-price small {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--muted);
+  display: block;
+  font-family: 'Nunito', sans-serif;
+}
+
+.btn-contact {
+  background: rgba(255, 107, 0, 0.15);
+  color: var(--saffron);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  transition: all 0.2s;
+}
+.btn-contact:hover {
+  background: var(--saffron);
+  color: white;
+}
+
+/* ============================================================
+   POPULAR BRANDS
+   ============================================================ */
+.brands-scroll {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+.brands-scroll::-webkit-scrollbar { display: none; }
+
+.brand-pill {
+  flex-shrink: 0;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50px;
+  padding: 10px 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.brand-pill:hover {
+  border-color: var(--saffron);
+  color: var(--saffron);
+}
+.brand-logo { font-size: 1.3rem; }
+
+/* ============================================================
+   SELL BANNER
+   ============================================================ */
+.sell-banner {
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.15) 0%, rgba(19, 136, 8, 0.1) 100%);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  border-radius: 20px;
+  padding: 50px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+.sell-banner::before {
+  content: '🚗';
+  position: absolute;
+  right: 20px;
+  bottom: -10px;
+  font-size: 8rem;
+  opacity: 0.08;
+}
+
+.sell-banner h2 {
+  font-family: 'Baloo 2', cursive;
+  font-size: 2rem;
+  font-weight: 800;
+}
+.sell-banner h2 span { color: var(--saffron); }
+.sell-banner p {
+  color: var(--muted);
+  margin-top: 8px;
+  max-width: 450px;
+}
+
+.sell-steps {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.sell-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.sell-step-num {
+  background: var(--saffron);
+  color: white;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--dark2);
+  border: 1px solid rgba(255, 107, 0, 0.2);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: scaleIn 0.3s ease;
+}
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.modal-body { padding: 24px; }
+
+.modal-img {
+  width: 100%;
+  height: 240px;
+  background: var(--card);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.modal-img svg { width: 100%; height: 100%; }
+
+.modal-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+.modal-spec-item {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+.modal-spec-item .value {
+  font-weight: 800;
+  font-size: 1rem;
+}
+.modal-spec-item .key {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-top: 2px;
+}
+
+.modal-price {
+  font-family: 'Baloo 2', cursive;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--saffron);
+  margin: 16px 0 8px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   SELL / MULTI-STEP FORM
+   ============================================================ */
+.form-page { display: none; }
+.form-page.active { display: block; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group { margin-bottom: 16px; }
+.form-group.full { grid-column: 1 / -1; }
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 11px 14px;
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--saffron); }
+.form-group select option { background: var(--dark2); }
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.step-indicator {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.step-dot {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--card2);
+  transition: background 0.3s;
+}
+.step-dot.done { background: var(--saffron); }
+
+.form-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.upload-area {
+  border: 2px dashed rgba(255, 107, 0, 0.3);
+  border-radius: var(--radius);
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.upload-area:hover { border-color: var(--saffron); }
+.upload-icon {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+
+.success-msg {
+  text-align: center;
+  padding: 30px;
+}
+.success-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--dark2);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 40px 2rem 20px;
+  margin-top: 60px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto 30px;
+}
+.footer-brand p {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+.footer-col h4 {
+  font-weight: 800;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 8px; }
+.footer-col a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--saffron); }
+
+.footer-bottom {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--card2);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  border-radius: 10px;
+  padding: 14px 20px;
+  color: var(--text);
+  font-weight: 600;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.4s;
+  z-index: 9999;
+  max-width: 300px;
+}
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ============================================================
+   SVG CAR ILLUSTRATIONS
+   ============================================================ */
+.car-svg {
+  background: linear-gradient(135deg, #1a2535, #253447);
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  nav { padding: 0 1rem; }
+  .nav-links { display: none; }
+
+  .hero { padding: 50px 1rem 40px; }
+  .hero-stats { gap: 1.5rem; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .sell-banner { padding: 30px 20px; }
+  .modal-specs-grid { grid-template-columns: 1fr 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  section { padding: 40px 1rem; }
+}

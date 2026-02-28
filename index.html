@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GadiBazaar — India's Used Car Marketplace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <a href="#" class="logo">🚗 Gadi<span>Bazaar</span></a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="filterCars('all')">Buy Cars</a></li>
+      <li><a href="#" onclick="openSellModal()">Sell Your Car</a></li>
+      <li><a href="#">Dealers</a></li>
+      <li><a href="#">EMI Calculator</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn btn-outline" onclick="openSellModal()">Sell Car</button>
+      <button class="btn btn-primary" onclick="showToast('Login feature coming soon!')">Login</button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div style="position:relative;">
+      <div class="hero-badge">🇮🇳 India's Most Trusted Used Car Marketplace</div>
+      <h1>Find Your <em>Perfect</em><br>Used Car in India</h1>
+      <p>Over 50,000+ verified cars from trusted sellers across India. Best prices, no hidden charges.</p>
+
+      <!-- SEARCH BAR -->
+      <div class="search-bar">
+        <div class="search-field">
+          <label>Brand</label>
+          <select id="brandFilter">
+            <option value="">All Brands</option>
+            <option>Maruti Suzuki</option>
+            <option>Hyundai</option>
+            <option>Tata</option>
+            <option>Honda</option>
+            <option>Toyota</option>
+            <option>Kia</option>
+            <option>MG</option>
+            <option>Mahindra</option>
+            <option>Volkswagen</option>
+            <option>Renault</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Budget</label>
+          <select id="budgetFilter">
+            <option value="">Any Budget</option>
+            <option value="0-300000">Under ₹3 Lakh</option>
+            <option value="300000-600000">₹3–6 Lakh</option>
+            <option value="600000-1000000">₹6–10 Lakh</option>
+            <option value="1000000-2000000">₹10–20 Lakh</option>
+            <option value="2000000-999999999">₹20 Lakh+</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>City</label>
+          <select id="cityFilter">
+            <option value="">All Cities</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>Bangalore</option>
+            <option>Hyderabad</option>
+            <option>Chennai</option>
+            <option>Pune</option>
+            <option>Kolkata</option>
+            <option>Jaipur</option>
+            <option>Ahmedabad</option>
+            <option>Nagpur</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Fuel Type</label>
+          <select id="fuelFilter">
+            <option value="">Any Fuel</option>
+            <option>Petrol</option>
+            <option>Diesel</option>
+            <option>CNG</option>
+            <option>Electric</option>
+            <option>Hybrid</option>
+          </select>
+        </div>
+        <button class="btn-search" onclick="applyFilters()">🔍 Search</button>
+      </div>
+
+      <!-- HERO STATS -->
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Cars Listed</div></div>
+        <div class="stat"><div class="stat-num">2.4L+</div><div class="stat-label">Happy Buyers</div></div>
+        <div class="stat"><div class="stat-num">150+</div><div class="stat-label">Cities</div></div>
+        <div class="stat"><div class="stat-num">5★</div><div class="stat-label">Rated App</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== POPULAR BRANDS ===== -->
+  <section style="padding-top:0;">
+    <div class="section-header">
+      <h2 class="section-title">Popular <span>Brands</span></h2>
+    </div>
+    <div class="brands-scroll">
+      <div class="brand-pill" onclick="setBrandFilter('Maruti Suzuki')"><span class="brand-logo">🚙</span> Maruti Suzuki</div>
+      <div class="brand-pill" onclick="setBrandFilter('Hyundai')"><span class="brand-logo">🚘</span> Hyundai</div>
+      <div class="brand-pill" onclick="setBrandFilter('Tata')"><span class="brand-logo">🚗</span> Tata</div>
+      <div class="brand-pill" onclick="setBrandFilter('Honda')"><span class="brand-logo">🏎️</span> Honda</div>
+      <div class="brand-pill" onclick="setBrandFilter('Toyota')"><span class="brand-logo">🚕</span> Toyota</div>
+      <div class="brand-pill" onclick="setBrandFilter('Kia')"><span class="brand-logo">🚙</span> Kia</div>
+      <div class="brand-pill" onclick="setBrandFilter('MG')"><span class="brand-logo">🚗</span> MG</div>
+      <div class="brand-pill" onclick="setBrandFilter('Mahindra')"><span class="brand-logo">🛻</span> Mahindra</div>
+      <div class="brand-pill" onclick="setBrandFilter('Volkswagen')"><span class="brand-logo">🚗</span> Volkswagen</div>
+      <div class="brand-pill" onclick="setBrandFilter('Renault')"><span class="brand-logo">🚘</span> Renault</div>
+    </div>
+  </section>
+
+  <!-- ===== CAR LISTINGS ===== -->
+  <section>
+    <div class="section-header">
+      <h2 class="section-title">Featured <span>Cars</span></h2>
+      <a href="#" class="view-all">View All →</a>
+    </div>
+    <div class="filter-tabs" id="filterTabs">
+      <button class="tab active" onclick="filterCars('all',this)">All Cars</button>
+      <button class="tab" onclick="filterCars('under5',this)">Under ₹5L</button>
+      <button class="tab" onclick="filterCars('suv',this)">SUVs</button>
+      <button class="tab" onclick="filterCars('sedan',this)">Sedans</button>
+      <button class="tab" onclick="filterCars('electric',this)">Electric</button>
+      <button class="tab" onclick="filterCars('certified',this)">Certified</button>
+    </div>
+    <div class="car-grid" id="carGrid"></div>
+    <div id="noResults" style="display:none;text-align:center;padding:40px;color:var(--muted);">
+      <div style="font-size:3rem;margin-bottom:10px;">🔍</div>
+      <div style="font-weight:700;font-size:1.1rem;margin-bottom:8px;">No cars found</div>
+      <div>Try adjusting your filters</div>
+    </div>
+  </section>
+
+  <!-- ===== SELL BANNER ===== -->
+  <section>
+    <div class="sell-banner">
+      <div>
+        <h2>Sell Your Car at the <span>Best Price</span></h2>
+        <p>List your car for free and reach lakhs of genuine buyers across India. Get the best value for your vehicle.</p>
+        <div class="sell-steps">
+          <div class="sell-step"><div class="sell-step-num">1</div> Enter Details</div>
+          <div class="sell-step"><div class="sell-step-num">2</div> Upload Photos</div>
+          <div class="sell-step"><div class="sell-step-num">3</div> Get Offers</div>
+          <div class="sell-step"><div class="sell-step-num">4</div> Sell & Earn</div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-lg" onclick="openSellModal()">List Your Car Free →</button>
+    </div>
+  </section>
+
+  <!-- ===== MODAL: Car Details ===== -->
+  <div class="modal-overlay" id="carModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="modalTitle">Car Details</span>
+        <button class="modal-close" onclick="closeModal('carModal')">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: Sell Car ===== -->
+  <div class="modal-overlay" id="sellModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">List Your Car</span>
+        <button class="modal-close" onclick="closeModal('sellModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Step Indicator -->
+        <div class="step-indicator" id="stepIndicator">
+          <div class="step-dot done" id="dot0"></div>
+          <div class="step-dot" id="dot1"></div>
+          <div class="step-dot" id="dot2"></div>
+        </div>
+
+        <!-- Step 1: Basic Details -->
+        <div class="form-page active" id="formStep0">
+          <h3 style="margin-bottom:16px;font-family:'Baloo 2',cursive;">Basic Car Details</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Brand</label>
+              <select id="sellBrand">
+                <option>Maruti Suzuki</option><option>Hyundai</option><option>Tata</option>
+                <option>Honda</option><option>Toyota</option><option>Kia</option>
+                <option>MG</option><option>Mahindra</option><option>Volkswagen</option><option>Renault</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Model</label>
+              <input type="text" id="sellModel" placeholder="e.g. Swift, Creta, Nexon">
+            </div>
+            <div class="form-group">
+              <label>Year</label>
+              <select id="sellYear">
+                <option>2024</option><option>2023</option><option>2022</option><option>2021</option>
+                <option>2020</option><option>2019</option><option>2018</option><option>2017</option>
+                <option>2016</option><option>2015</option><option>2014</option><option>2013</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Fuel Type</label>
+              <select id="sellFuel">
+                <option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option><option>Hybrid</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Transmission</label>
+              <select id="sellTransmission">
+                <option>Manual</option><option>Automatic</option><option>CVT</option><option>DCT</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>KMs Driven</label>
+              <input type="number" id="sellKm" placeholder="e.g. 45000">
+            </div>
+            <div class="form-group">
+              <label>City</label>
+              <select id="sellCity">
+                <option>Mumbai</option><option>Delhi</option><option>Bangalore</option><option>Hyderabad</option>
+                <option>Chennai</option><option>Pune</option><option>Kolkata</option><option>Jaipur</option>
+                <option>Ahmedabad</option><option>Nagpur</option><option>Surat</option><option>Lucknow</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Owner Number</label>
+              <select id="sellOwner">
+                <option>1st Owner</option><option>2nd Owner</option><option>3rd Owner</option><option>4th+ Owner</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Colour</label>
+              <input type="text" id="sellColour" placeholder="e.g. Pearl White, Fiery Red">
+            </div>
+            <div class="form-group">
+              <label>Variant / Trim</label>
+              <input type="text" id="sellVariant" placeholder="e.g. VXI, ZX, SX">
+            </div>
+          </div>
+          <div class="form-nav">
+            <span></span>
+            <button class="btn btn-primary" onclick="nextStep(1)">Next →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Price & Description -->
+        <div class="form-page" id="formStep1">
+          <h3 style="margin-bottom:16px;font-family:'Baloo 2',cursive;">Pricing & Details</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Asking Price (₹)</label>
+              <input type="number" id="sellPrice" placeholder="e.g. 650000">
+            </div>
+            <div class="form-group">
+              <label>Registration State</label>
+              <select id="sellReg">
+                <option>Maharashtra</option><option>Delhi</option><option>Karnataka</option><option>Telangana</option>
+                <option>Tamil Nadu</option><option>Gujarat</option><option>Rajasthan</option><option>West Bengal</option>
+                <option>Uttar Pradesh</option><option>Madhya Pradesh</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Description</label>
+              <textarea id="sellDesc" placeholder="Describe your car's condition, features, reason for selling..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Insurance Valid Till</label>
+              <input type="month" id="sellInsurance">
+            </div>
+            <div class="form-group">
+              <label>No. of Keys</label>
+              <select id="sellKeys"><option>2</option><option>1</option></select>
+            </div>
+            <div class="form-group">
+              <label>Seller Name</label>
+              <input type="text" id="sellName" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="sellPhone" placeholder="10-digit mobile number">
+            </div>
+          </div>
+          <div class="form-nav">
+            <button class="btn btn-outline" onclick="nextStep(0)">← Back</button>
+            <button class="btn btn-primary" onclick="nextStep(2)">Next →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Photos -->
+        <div class="form-page" id="formStep2">
+          <h3 style="margin-bottom:16px;font-family:'Baloo 2',cursive;">Upload Photos</h3>
+          <div class="upload-area" onclick="simulateUpload()">
+            <div class="upload-icon">📸</div>
+            <div style="font-weight:700;margin-bottom:4px;">Click to Upload Car Photos</div>
+            <div style="color:var(--muted);font-size:0.85rem;">Front, rear, interior, dashboard — min 4 photos recommended</div>
+            <div id="uploadStatus" style="margin-top:12px;color:var(--saffron);font-weight:700;display:none;">✓ 4 photos ready</div>
+          </div>
+          <div style="margin-top:16px;padding:16px;background:var(--card);border-radius:10px;">
+            <div style="font-weight:700;margin-bottom:8px;">📝 Summary</div>
+            <div id="sellSummary" style="color:var(--muted);font-size:0.88rem;line-height:1.8;"></div>
+          </div>
+          <div class="form-nav">
+            <button class="btn btn-outline" onclick="nextStep(1)">← Back</button>
+            <button class="btn btn-primary" onclick="submitListing()">🚀 List My Car</button>
+          </div>
+        </div>
+
+        <!-- Success Screen -->
+        <div class="form-page" id="formStepSuccess">
+          <div class="success-msg">
+            <div class="success-icon">🎉</div>
+            <h3 style="font-family:'Baloo 2',cursive;font-size:1.5rem;margin-bottom:8px;">Car Listed Successfully!</h3>
+            <p style="color:var(--muted);margin-bottom:20px;">Your car has been submitted for review. You'll receive buyer enquiries on your phone within 24 hours.</p>
+            <p style="color:var(--saffron);font-weight:700;margin-bottom:20px;">Listing ID: #GB-<span id="listingId"></span></p>
+            <button class="btn btn-primary" onclick="closeModal('sellModal')">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="font-size:1.5rem;display:inline-flex;">🚗 Gadi<span>Bazaar</span></div>
+        <p>India's most trusted used car marketplace. Buy and sell pre-owned cars with confidence across 150+ Indian cities.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Buy Cars</h4>
+        <ul>
+          <li><a href="#">Used Cars</a></li>
+          <li><a href="#">Cars Under ₹5L</a></li>
+          <li><a href="#">Certified Cars</a></li>
+          <li><a href="#">By Budget</a></li>
+          <li><a href="#">By Brand</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Sell Cars</h4>
+        <ul>
+          <li><a href="#" onclick="openSellModal()">List For Free</a></li>
+          <li><a href="#">Valuation Tool</a></li>
+          <li><a href="#">Inspection</a></li>
+          <li><a href="#">Dealer Program</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 GadiBazaar — Made with ❤️ in India 🇮🇳 · All prices in INR · Verified sellers only
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
